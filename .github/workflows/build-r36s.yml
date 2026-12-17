@@ -1,0 +1,28 @@
+name: Build R36S ARM64 with Plus DLC
+on:
+  workflow_dispatch:
+
+jobs:
+  build-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential libsdl2-dev libtheora-dev libogg-dev libvorbis-dev libglew-dev
+
+      - name: Configure and Build
+        run: |
+          cmake -B build --fresh -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+
+      - name: Upload R36S binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: RSDKv5-R36S-Plus
+          path: build/RSDKv5*
