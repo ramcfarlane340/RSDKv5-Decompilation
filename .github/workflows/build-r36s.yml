@@ -14,11 +14,11 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake build-essential libsdl2-dev libtheora-dev libogg-dev libvorbis-dev libglew-dev
+          sudo apt-get install -y cmake build-essential libsdl2-dev libglfw3-dev libglew-dev libtheora-dev libogg-dev libvorbis-dev
 
       - name: Configure and Build
         run: |
-          cmake -B build --fresh -DCMAKE_BUILD_TYPE=Release
+          cmake -B build --fresh -DCMAKE_BUILD_TYPE=Release -DRETRO_SUBSYSTEM=SDL2
           cmake --build build --parallel
 
       - name: Upload R36S binary
